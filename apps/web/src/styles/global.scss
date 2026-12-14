@@ -1,0 +1,228 @@
+@use 'variables';
+
+* {
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(var(--color-accent-rgb), 0.45) transparent;
+}
+
+html {
+  background: var(--color-bg-deep);
+  color-scheme: dark;
+}
+
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      rgba(var(--color-accent-rgb), 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 100% 100%,
+      rgba(var(--color-secondary-rgb), 0.06),
+      transparent 70%
+    ),
+    linear-gradient(rgba(var(--color-accent-rgb), 0.045) 1px, transparent 1px),
+    linear-gradient(
+      90deg,
+      rgba(var(--color-accent-rgb), 0.045) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 100%,
+    100% 100%,
+    48px 48px,
+    48px 48px;
+  background-attachment: fixed;
+  transition:
+    background-color 0.6s,
+    color 0.6s;
+}
+
+body::before,
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+body::before {
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, var(--scanline-opacity)) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: overlay;
+  animation: scan 8s linear infinite;
+}
+
+body::after {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 55%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+@keyframes scan {
+  to {
+    background-position: 0 120px;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-color: rgba(var(--color-accent-rgb), 0.4);
+  text-underline-offset: 3px;
+
+  &:hover {
+    text-shadow: var(--text-glow);
+  }
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+:focus-visible {
+  outline: 1px solid var(--color-accent);
+  outline-offset: 2px;
+  box-shadow: var(--glow-sm);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 4px;
+  background: rgba(var(--color-accent-rgb), 0.35);
+
+  &:hover {
+    background: rgba(var(--color-accent-rgb), 0.6);
+  }
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*,
+*::before,
+*::after {
+  transition-property: color, background-color, border-color, box-shadow,
+    fill, stroke;
+  transition-duration: 0.25s;
+  transition-timing-function: var(--ease-hud);
+}
+
+:root[data-effect='snap'] {
+  nav a:nth-child(even),
+  main section:nth-of-type(even),
+  main article:nth-of-type(even),
+  footer {
+    animation: dust 6.5s ease-in-out both;
+  }
+}
+
+@keyframes dust {
+  0% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+  25%,
+  80% {
+    opacity: 0;
+    filter: blur(6px) sepia(1);
+    transform: translate(-30px, -20px) skewX(12deg);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+:root[data-effect='shake'] body {
+  animation: alert-shake 0.12s linear 8;
+}
+
+:root[data-effect='shake'] #root {
+  animation: alert-flash 0.5s steps(2) 3;
+}
+
+@keyframes alert-shake {
+  25% {
+    transform: translate(-6px, 2px);
+  }
+  75% {
+    transform: translate(6px, -2px);
+  }
+}
+
+@keyframes alert-flash {
+  50% {
+    filter: hue-rotate(160deg) saturate(3);
+  }
+}
+
+:root[data-effect='ironman'] #root {
+  animation: ironman 2.4s ease-in-out;
+}
+
+@keyframes ironman {
+  20%,
+  70% {
+    filter: sepia(1) saturate(5) hue-rotate(-25deg) brightness(1.1);
+  }
+}
+
+:root[data-effect='assemble'] nav a {
+  animation: assemble 0.7s var(--ease-hud) both;
+
+  @for $i from 1 through 8 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.1}s;
+    }
+  }
+}
+
+@keyframes assemble {
+  from {
+    opacity: 0;
+    transform: translateY(-40px) scale(1.4);
+    filter: brightness(3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

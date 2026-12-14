@@ -1,0 +1,21 @@
+{
+  "name": "@jarvis/database",
+  "version": "0.0.1",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "generate": "prisma generate --sql",
+    "migrate": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "migrate:reset": "prisma migrate reset",
+    "build": "prisma generate --sql && tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "prisma": "^7.10.1"
+  },
+  "dependencies": {
+    "@jarvis/config": "*",
+    "@prisma/client": "^7.10.1"
+  }
+}

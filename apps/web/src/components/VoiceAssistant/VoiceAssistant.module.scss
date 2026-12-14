@@ -1,0 +1,21 @@
+.assistant {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: calc(100dvh - var(--header-height) - 6.5rem);
+  min-height: 420px;
+}
+
+.newChat {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+
+@media (max-width: 1100px) {
+  .assistant {
+    height: calc(100dvh - var(--header-height) - 9rem);
+  }
+}

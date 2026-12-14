@@ -1,0 +1,98 @@
+generator client {
+  provider        = "prisma-client"
+  previewFeatures = ["typedSql"]
+  output          = "../src/generated"
+  moduleFormat    = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Choice {
+  A
+  B
+  C
+  D
+}
+
+model Document {
+  id           String                      @id @default(uuid())
+  obsidianPath String                      @unique
+  embedding    Unsupported("vector(768)")?
+  createdAt    DateTime                    @default(now())
+  updatedAt    DateTime                    @updatedAt
+
+  quizzes Quiz[]
+}
+
+model Quiz {
+  id        String         @id @default(uuid())
+  title     String
+  createdAt DateTime       @default(now())
+  documents Document[]
+  questions QuizQuestion[]
+  attempts  QuizAttempt[]
+}
+
+model QuizQuestion {
+  id            String  @id @default(uuid())
+  quizId        String
+  quiz          Quiz    @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  position      Int
+  text          String
+  options       Json
+  correctAnswer Choice
+  explanation   String?
+
+  answers QuizAnswer[]
+
+  @@unique([quizId, position])
+}
+
+model QuizAttempt {
+  id        String   @id @default(uuid())
+  quizId    String
+  quiz      Quiz     @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  answers QuizAnswer[]
+}
+
+model QuizAnswer {
+  id         String       @id @default(uuid())
+  attemptId  String
+  attempt    QuizAttempt  @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  questionId String
+  question   QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answer     Choice
+  isCorrect  Boolean
+
+  @@unique([attemptId, questionId])
+}
+
+model Cv {
+  id           String   @id @default(uuid())
+  label        String
+  obsidianPath String   @unique
+  isBase       Boolean  @default(false)
+  createdAt    DateTime @default(now())
+}
+
+model Conversation {
+  id        String   @id @default(uuid())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  messages Message[]
+}
+
+model Message {
+  id             Int          @id @default(autoincrement())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  data           Json
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}

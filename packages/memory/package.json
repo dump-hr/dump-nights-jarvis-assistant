@@ -1,0 +1,14 @@
+{
+  "name": "@jarvis/memory",
+  "version": "0.0.1",
+  "private": true,
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@google/genai": "^3.7.0",
+    "officeparser": "^8.9.0"
+  }
+}

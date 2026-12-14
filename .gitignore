@@ -1,0 +1,11 @@
+node_modules
+.cache
+dist
+.env
+local.settings.json
+.vscode
+.prettierrc
+infrastructure/database/src/generated
+scripts
+
+*.traineddata

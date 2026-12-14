@@ -1,0 +1,44 @@
+@use '@/styles/hud';
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.35rem;
+  @include hud.panel;
+  animation: materialize 0.5s var(--ease-hud) both;
+
+  &:has([aria-expanded='true']) {
+    z-index: 45;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 32px;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  margin: 0;
+  @include hud.label;
+  font-size: 0.72rem;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+@keyframes materialize {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: brightness(1.8) blur(2px);
+  }
+}

@@ -1,0 +1,77 @@
+.anchor {
+  scroll-margin-top: 1.5rem;
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  padding: 1.5rem;
+  color: var(--color-white-dimmed);
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.meta {
+  overflow: hidden;
+  color: var(--color-white-dimmed);
+  font-size: 0.95rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.content {
+  max-height: 60vh;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-white);
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-white-dimmed);
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    color: var(--color-white);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

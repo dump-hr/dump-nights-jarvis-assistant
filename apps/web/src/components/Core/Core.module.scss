@@ -1,0 +1,271 @@
+.core {
+  --size: 260px;
+  --ring-radius: calc(var(--size) * 0.27);
+  --bar-length: calc(var(--size) * 0.11);
+
+  position: relative;
+  flex-shrink: 0;
+  width: var(--size);
+  height: var(--size);
+  margin: 0 auto;
+  color: var(--color-accent);
+  transition:
+    width 0.4s var(--ease-hud),
+    height 0.4s var(--ease-hud),
+    color 0.6s;
+}
+
+.flinch {
+  animation: flinch 0.7s ease-in-out;
+}
+
+@keyframes flinch {
+  10%, 50%, 90% {
+    transform: translateX(-6px) rotate(-4deg);
+  }
+  30%, 70% {
+    transform: translateX(6px) rotate(4deg);
+  }
+}
+
+.core:not(.compact) {
+  margin-bottom: 2.5rem;
+}
+
+.compact {
+  --size: 120px;
+
+  .label {
+    display: none;
+  }
+}
+
+.recording {
+  color: var(--color-danger);
+}
+
+.halo {
+  position: absolute;
+  inset: 12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(var(--color-accent-rgb), 0.28),
+    transparent 70%
+  );
+  filter: blur(10px);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+.rings {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  filter: drop-shadow(0 0 4px rgba(var(--color-accent-rgb), 0.7));
+
+  circle,
+  line {
+    fill: none;
+    stroke: currentColor;
+  }
+
+  circle {
+    transform-origin: 100px 100px;
+  }
+}
+
+.bezel {
+  stroke-width: 0.5;
+  opacity: 0.35;
+}
+
+.ticks line {
+  stroke-width: 1;
+  opacity: 0.55;
+}
+
+.ticks {
+  transform-origin: 100px 100px;
+  animation: spin 60s linear infinite;
+}
+
+.ringOuter {
+  stroke-width: 2;
+  stroke-dasharray: 70 20 8 20;
+  animation: spin 16s linear infinite;
+}
+
+.ringMid {
+  stroke-width: 1;
+  stroke-dasharray: 2 6;
+  opacity: 0.7;
+  animation: spin 24s linear infinite reverse;
+}
+
+.ringInner {
+  stroke-width: 3;
+  stroke-dasharray: 40 22;
+  opacity: 0.9;
+  animation: spin 9s linear infinite reverse;
+}
+
+.bars {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+}
+
+.bar {
+  position: absolute;
+  width: 3px;
+  height: var(--bar-length);
+  margin-left: -1.5px;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, transparent);
+  box-shadow: 0 0 6px currentColor;
+  transform-origin: 50% 0;
+  transition: transform 0.05s linear;
+}
+
+.nucleus {
+  position: absolute;
+  inset: 33%;
+  display: grid;
+  place-items: center;
+}
+
+.center {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(var(--color-accent-rgb), 0.9) 25%,
+    rgba(var(--color-accent-rgb), 0.25) 60%,
+    transparent 75%
+  );
+  box-shadow:
+    0 0 30px rgba(var(--color-accent-rgb), 0.7),
+    inset 0 0 20px rgba(var(--color-accent-rgb), 0.6);
+}
+
+.heart {
+  width: 42%;
+  height: 38%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(var(--color-accent-rgb), 0.25);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  opacity: 0.85;
+}
+
+.ultron {
+  .center {
+    border-radius: 50% / 38%;
+    background: radial-gradient(
+      ellipse 50% 40%,
+      #fff 0%,
+      rgba(var(--color-accent-rgb), 1) 30%,
+      rgba(var(--color-accent-rgb), 0.3) 65%,
+      transparent 80%
+    );
+  }
+
+  .heart {
+    width: 22%;
+    height: 60%;
+    border: none;
+    border-radius: 50%;
+    background: #1a0000;
+    clip-path: none;
+    box-shadow: 0 0 10px #000;
+    animation: iris 3.5s ease-in-out infinite;
+  }
+
+  .ringOuter {
+    stroke-dasharray: 12 6;
+  }
+
+  .halo {
+    animation-duration: 2s;
+  }
+}
+
+.label {
+  position: absolute;
+  left: 50%;
+  bottom: -2.2rem;
+  transform: translateX(-50%);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  padding-left: 0.5em;
+  color: var(--color-white);
+  text-shadow: var(--text-glow);
+  white-space: nowrap;
+}
+
+.processing {
+  .ringOuter {
+    animation-duration: 2s;
+  }
+
+  .ringInner {
+    animation-duration: 1.2s;
+  }
+
+  .center {
+    animation: pulse 0.9s ease-in-out infinite;
+  }
+}
+
+.speaking .halo {
+  animation-duration: 0.8s;
+}
+
+.recording .center {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+    filter: brightness(1.4);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes iris {
+  0%,
+  40%,
+  100% {
+    transform: scaleX(1) translateX(0);
+  }
+  45% {
+    transform: scaleX(0.4);
+  }
+  60% {
+    transform: translateX(-30%);
+  }
+  80% {
+    transform: translateX(30%);
+  }
+}

@@ -1,0 +1,45 @@
+export enum GeminiModel {
+  FlashLite31 = 'gemini-3.1-flash-lite',
+  FlashLite35 = 'gemini-3.5-flash-lite',
+  Flash35 = 'gemini-3.5-flash',
+  FlashLite36 = 'gemini-3.6-flash-lite',
+  Flash36 = 'gemini-3.6-flash',
+  Flash38 = 'gemini-3.8-flash',
+}
+
+export enum GeminiTtsModel {
+  FlashLite38 = 'gemini-3.8-flash-lite-tts',
+  Flash38 = 'gemini-3.8-flash-tts',
+}
+
+export enum GeminiVoice {
+  Achernar = 'Achernar',
+  Achird = 'Achird',
+  Algenib = 'Algenib',
+  Algieba = 'Algieba',
+  Alnilam = 'Alnilam',
+  Aoede = 'Aoede',
+  Autonoe = 'Autonoe',
+  Callirrhoe = 'Callirrhoe',
+  Charon = 'Charon',
+  Despina = 'Despina',
+  Enceladus = 'Enceladus',
+  Erinome = 'Erinome',
+  Fenrir = 'Fenrir',
+  Gacrux = 'Gacrux',
+  Iapetus = 'Iapetus',
+  Kore = 'Kore',
+  Leda = 'Leda',
+  Orus = 'Orus',
+  Puck = 'Puck',
+  Pulcherrima = 'Pulcherrima',
+  Rasalgethi = 'Rasalgethi',
+  Sadachbia = 'Sadachbia',
+  Sadaltager = 'Sadaltager',
+  Schedar = 'Schedar',
+  Sulafat = 'Sulafat',
+  Umbriel = 'Umbriel',
+  Vindemiatrix = 'Vindemiatrix',
+  Zephyr = 'Zephyr',
+  Zubenelgenubi = 'Zubenelgenubi',
+}

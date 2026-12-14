@@ -1,0 +1,123 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  pointer-events: none;
+  animation: fade 1.4s var(--ease-hud) forwards;
+}
+
+.ultron {
+  --tint: 255, 42, 42;
+}
+
+.jarvis {
+  --tint: 63, 208, 255;
+}
+
+.overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at center,
+    rgba(var(--tint), 0.35),
+    rgba(0, 0, 0, 0.85) 70%
+  );
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(var(--tint), 0.25) 0 2px,
+    transparent 2px 9px
+  );
+  animation: shift 0.18s steps(3) infinite;
+}
+
+.text {
+  position: relative;
+  margin: 0;
+  padding: 0 1rem;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 6vw, 3.2rem);
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-shadow:
+    0 0 20px rgba(var(--tint), 1),
+    0 0 50px rgba(var(--tint), 0.7);
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding: 0 1rem;
+    overflow: hidden;
+  }
+
+  &::before {
+    color: rgb(var(--tint));
+    transform: translate(-3px, 0);
+    clip-path: inset(0 0 55% 0);
+    animation: glitch 0.3s steps(2) infinite;
+  }
+
+  &::after {
+    color: #9ff;
+    transform: translate(3px, 0);
+    clip-path: inset(55% 0 0 0);
+    animation: glitch 0.25s steps(2) infinite reverse;
+  }
+}
+
+.sub {
+  position: relative;
+  margin: 0;
+  padding: 0 1rem;
+  color: rgba(var(--tint), 1);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+@keyframes fade {
+  0% {
+    opacity: 0;
+  }
+  10%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes shift {
+  to {
+    background-position: 0 9px;
+  }
+}
+
+@keyframes glitch {
+  0% {
+    transform: translate(-4px, 1px);
+  }
+  50% {
+    transform: translate(4px, -1px);
+  }
+  100% {
+    transform: translate(-2px, 0);
+  }
+}

@@ -1,0 +1,74 @@
+.frame {
+  position: fixed;
+  inset: 8px;
+  z-index: 90;
+  pointer-events: none;
+}
+
+.corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-accent);
+  opacity: 0.6;
+  filter: drop-shadow(0 0 4px rgba(var(--color-accent-rgb), 0.8));
+}
+
+.tl {
+  top: 0;
+  left: 0;
+  border-right: none;
+  border-bottom: none;
+}
+
+.tr {
+  top: 0;
+  right: 0;
+  border-left: none;
+  border-bottom: none;
+}
+
+.bl {
+  bottom: 0;
+  left: 0;
+  border-right: none;
+  border-top: none;
+}
+
+.br {
+  bottom: 0;
+  right: 0;
+  border-left: none;
+  border-top: none;
+}
+
+.ticks {
+  position: absolute;
+  top: 30%;
+  bottom: 30%;
+  width: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--hud-line) 0 1px,
+    transparent 1px 14px
+  );
+}
+
+.left {
+  left: 0;
+}
+
+.right {
+  right: 0;
+}
+
+@media (max-width: 720px) {
+  .ticks {
+    display: none;
+  }
+
+  .corner {
+    width: 16px;
+    height: 16px;
+  }
+}

@@ -1,0 +1,99 @@
+@use '@/styles/hud';
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 40px;
+  padding: 0 1.2rem;
+  overflow: hidden;
+  border: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  @include hud.cut-corners(9px);
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -60%;
+    width: 40%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.35),
+      transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.5s var(--ease-hud);
+    pointer-events: none;
+  }
+
+  &:hover:not(:disabled)::after {
+    left: 120%;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.primary {
+  background: linear-gradient(
+    180deg,
+    var(--color-accent-strong),
+    var(--color-accent)
+  );
+  color: var(--color-on-accent);
+  box-shadow: var(--glow-sm);
+
+  &:hover:not(:disabled) {
+    filter: brightness(1.1);
+  }
+
+  &:disabled {
+    background: var(--color-border);
+    color: var(--color-white-dimmed);
+  }
+}
+
+.ghost {
+  border-color: var(--color-border-strong);
+  background: rgba(var(--color-accent-rgb), 0.05);
+  color: var(--color-accent);
+
+  &:hover:not(:disabled) {
+    border-color: var(--color-accent);
+    background: rgba(var(--color-accent-rgb), 0.14);
+    color: var(--color-white);
+    text-shadow: var(--text-glow);
+  }
+
+  &:disabled {
+    opacity: 0.45;
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

@@ -1,0 +1,91 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.25rem 0.4rem;
+  border: none;
+  background: transparent;
+  color: var(--color-white-dimmed);
+  font-family: var(--font-display);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.name {
+  opacity: 0.55;
+}
+
+.current {
+  color: var(--color-accent);
+  opacity: 1;
+  text-shadow: var(--text-glow);
+}
+
+.track {
+  position: relative;
+  width: 46px;
+  height: 22px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 11px;
+  background: rgba(var(--color-accent-rgb), 0.08);
+  box-shadow: inset 0 0 8px rgba(var(--color-accent-rgb), 0.2);
+}
+
+.thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1px solid var(--color-accent);
+  background: radial-gradient(circle, var(--color-accent-strong), var(--color-accent) 60%, transparent 70%);
+  box-shadow: var(--glow-sm);
+  transition:
+    left 0.35s var(--ease-hud),
+    background 0.6s,
+    border-color 0.6s;
+}
+
+.core {
+  width: 6px;
+  height: 6px;
+  background: var(--color-bg);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.on .thumb {
+  left: 26px;
+  animation: throb 1.6s ease-in-out infinite;
+}
+
+.on .core {
+  width: 8px;
+  height: 3px;
+  border-radius: 50%;
+  clip-path: none;
+}
+
+.toggle:hover .track {
+  border-color: var(--color-accent);
+  box-shadow:
+    inset 0 0 8px rgba(var(--color-accent-rgb), 0.35),
+    var(--glow-sm);
+}
+
+@keyframes throb {
+  50% {
+    box-shadow: 0 0 14px rgba(var(--color-accent-rgb), 0.9);
+  }
+}
+
+@media (max-width: 560px) {
+  .name {
+    display: none;
+  }
+}

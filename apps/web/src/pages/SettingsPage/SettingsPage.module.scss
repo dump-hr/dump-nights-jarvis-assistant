@@ -1,0 +1,12 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-bottom: 12rem;
+}
+
+.protocol {
+  margin: 0;
+  color: var(--color-white-dimmed);
+  line-height: 1.5;
+}

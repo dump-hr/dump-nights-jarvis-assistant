@@ -1,0 +1,27 @@
+{
+  "name": "jarvis",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "infrastructure/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @jarvis/config && npm run build -w @jarvis/dto && npm run build -w @jarvis/database && npm run build -w @jarvis/memory && npm run build -w @jarvis/calendar && npm run build -w @jarvis/tools && npm run build -w @jarvis/ai && npm run build -w @jarvis/voice && npm run build -w @jarvis/api && npm run build -w @jarvis/web",
+    "start:api": "npm run start -w @jarvis/api",
+    "db:up": "docker compose -f infrastructure/database/docker-compose.yml --env-file .env up -d",
+    "db:down": "docker compose -f infrastructure/database/docker-compose.yml --env-file .env down",
+    "db:generate": "npm run generate -w @jarvis/database",
+    "db:migrate": "npm run migrate -w @jarvis/database",
+    "db:migrate:deploy": "npm run migrate:deploy -w @jarvis/database",
+    "db:migrate:reset": "npm run migrate:reset -w @jarvis/database"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "camelcase-keys": "^10.0.3",
+    "vite-tsconfig-paths": "^6.1.1"
+  }
+}
